@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Опросник «Умный дом»</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,#e8f0fb 0%,#f6f8fc 320px);color:#1c2733;font-size:18px;padding-bottom:110px}
+.hero{background:linear-gradient(135deg,#1c3f94 0%,#2b78c9 60%,#35b4a8 100%);color:#fff;padding:34px 20px 62px;text-align:center}
+.hero h1{margin:0 0 8px;font-size:32px;letter-spacing:.3px}
+.hero p{margin:0;opacity:.9;font-size:17px}
+.wrap{max-width:920px;margin:-40px auto 0;padding:0 14px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 22px rgba(30,50,90,.12);padding:20px 22px;margin-bottom:18px}
+.intro p{margin:0 0 12px;line-height:1.5}
+.intro p.hi{font-size:24px;font-weight:700;color:#1c3f94;margin-bottom:8px}
+.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+.lg{border-radius:14px;padding:16px 12px;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;text-align:center}
+.lg i{font-style:normal;background:#ffffff40;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;font-size:18px}
+.l1{background:#2e9e5b}.l2{background:#2f6fdb}.l3{background:#e5604d}
+.meta{display:flex;gap:12px;flex-wrap:wrap}
+.meta label{flex:1;min-width:220px;font-size:14px;color:#5c6b7a;display:block}
+input[type=text],textarea{width:100%;font-size:17px;padding:12px 14px;border:2px solid #d5deea;border-radius:12px;background:#fbfcfe;font-family:inherit;color:#1c2733;margin-top:4px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:#2f6fdb;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.bh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bi{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.bh h2{margin:0;font-size:22px;color:#1c2733}
+.bh small{display:block;color:#7a8794;font-size:14px;font-weight:400}
+.bintro{background:#f1f5fb;border-radius:12px;padding:10px 14px;color:#4a5a6a;font-size:16px;margin:0 0 14px;line-height:1.45}
+.sub{font-size:17px;font-weight:700;margin:18px 0 10px;color:#3a4a5c}
+.item{border-top:1px solid #e8edf4;padding:14px 0}
+.item:first-of-type{border-top:none}
+.item.done{background:linear-gradient(90deg,#f0faf4,#fff 40%);margin:0 -10px;padding:14px 10px;border-radius:12px}
+.q{margin:0 0 10px;line-height:1.45}
+.opts{display:flex;gap:10px;flex-wrap:wrap}
+.b{flex:1;min-width:150px;min-height:56px;border-radius:14px;border:2px solid;background:#fff;font-size:17px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;padding:8px 12px;transition:.15s;font-family:inherit}
+.b .n{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;color:#fff;flex:none}
+.b:active{transform:scale(.97)}
+.c1{border-color:#2e9e5b;color:#000}.c1.on{background:#2e9e5b;color:#fff}
+.c2{border-color:#2f6fdb;color:#000}.c2.on{background:#2f6fdb;color:#fff}
+.c3{border-color:#e5604d;color:#000}.c3.on{background:#e5604d;color:#fff}
+.c4{border-color:#e69a1a;color:#000}.c4.on{background:#e69a1a;color:#fff}
+.c5{border-color:#27ae9a;color:#000}.c5.on{background:#27ae9a;color:#fff}
+.own{margin-top:14px;border-top:2px dashed #dde5ef;padding-top:12px}
+.own label{font-weight:600;color:#3a4a5c;font-size:16px}
+.why{margin-top:8px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fffffff2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 -4px 18px rgba(0,0,0,.12);padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom));z-index:20}
+.barin{max-width:920px;margin:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.prog{flex:1;min-width:200px}
+.prog .t{font-size:15px;color:#4a5a6a;margin-bottom:6px;font-weight:600}
+.pbar{height:12px;background:#e3eaf3;border-radius:8px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#35b4a8,#2e9e5b);border-radius:8px;transition:.3s}
+.save{background:linear-gradient(135deg,#2e9e5b,#1f8a64);color:#fff;border:none;border-radius:14px;font-size:19px;font-weight:700;padding:16px 28px;cursor:pointer;box-shadow:0 4px 12px rgba(46,158,91,.4);font-family:inherit}
+.save:active{transform:scale(.97)}
+.clr{background:#fff;border:2px solid #c8d2de;color:#5c6b7a;border-radius:14px;font-size:16px;padding:14px 18px;cursor:pointer;font-family:inherit}
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:#0008;display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.show{display:flex}
+.mb{background:#fff;border-radius:20px;max-width:640px;width:100%;max-height:88vh;display:flex;flex-direction:column;padding:22px}
+.mb h3{margin:0 0 8px;color:#1f7a45;font-size:22px}
+.mb pre{flex:1;overflow:auto;background:#f4f7fb;border-radius:12px;padding:12px;font-size:14px;white-space:pre-wrap;margin:10px 0}
+.mb .r{display:flex;gap:10px;flex-wrap:wrap}
+.mb button{flex:1;min-height:52px;border-radius:12px;border:2px solid #2f6fdb;background:#2f6fdb;color:#fff;font-size:17px;font-weight:600;cursor:pointer;font-family:inherit}
+.mb button.g{background:#fff;color:#2f6fdb}
+@media(max-width:640px){.legend{grid-template-columns:1fr}.hero h1{font-size:26px}}
+@media print{.bar,.modal{display:none}body{background:#fff;padding:0}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}}
+</style></head><body>
+<div class="hero"><h1>🏠 Опросник «Умный дом»</h1><p>Расскажите, как вы хотите жить в своём доме. Это займёт 10–15 минут.</p></div>
+<div class="wrap">
+<div class="card intro">
+<p class="hi">Здравствуйте!</p><p>Чтобы предложение по умному дому получилось точным, расскажите, как вы хотите жить в доме. Технических знаний не нужно, пишите своими словами.</p>
+<p>Допустим, в умном доме есть два типа автоматизации.<br><b>1. Полная автоматизация.</b> Дом один раз настраивается и дальше работает сам по заранее заданным сценариям, вам ничего нажимать не нужно.<br><b>2. Неполная автоматизация.</b> Вы управляете устройствами сами: голосом, пультом, с телефона или планшета.</p>
+<p>Рядом с каждым примером выберите: <b>хочу полную автоматизацию</b>, <b>хочу управлять сам</b> или <b>не нужно</b>. Также можете записать свои идеи.</p>
+<div class="legend"><div class="lg l1">Хочу полную автоматизацию</div><div class="lg l2">Хочу управлять сам</div><div class="lg l3">Не нужно</div></div>
+<p style="font-size:14px;color:#6b7a89;margin:16px 0 0">Пароли, коды и точный адрес указывать не нужно. Ответы сохраняются только на этом устройстве.</p>
+</div>
+<div id="app"></div>
+</div>
+<div class="bar"><div class="barin"><div class="prog"><div class="t" id="pt"></div><div class="pbar"><i id="pb"></i></div></div><button class="clr" id="clr">Очистить</button><button class="save" id="sv">💾 Сохранить ответы</button></div></div>
+<div class="modal" id="md"><div class="mb"><h3>✅ Ответы сохранены</h3><div>Файл сохранён на устройство (обычно в «Загрузки»). Если его не видно, скопируйте текст ниже и отправьте.</div><pre id="tx"></pre><div class="r"><button id="cp">Скопировать текст</button><button class="g" id="cl">Закрыть</button></div></div></div>
+<script>
+const B=[{"icon": "💡", "title": "Освещение", "color": "#f5a623", "type": "auto", "items": ["Вы заходите на кухню, включается общий свет. Подходите к рабочей зоне, включается подсветка.", "Ночью на пути в ванную и на лестнице включается тусклый свет.", "Уходя из дома, свет во всём доме выключается сам.", "Вечером включается мягкий свет в гостиной, а в режиме «кино» он приглушается.", "Во дворе и у входа свет включается с наступлением темноты.", "Свет включается голосом или кнопкой на стене, когда вам так удобнее."]}, {"icon": "🪟", "title": "Шторы", "color": "#8e6bd8", "type": "auto", "items": ["Утром шторы открываются сами в заданное время.", "В жаркий день шторы закрываются, чтобы не нагревался дом.", "Вечером шторы закрываются вместе со сценарием «ночь».", "В режиме «кино» шторы закрываются сами.", "Открытие штор по команде голосом, например для уборки.", "Шторы в спальне открываются только по вашей команде: пультом, кнопкой или голосом."]}, {"icon": "❄️", "title": "Кондиционеры и микроклимат", "color": "#2fa5d6", "type": "auto", "items": ["Дом охлаждается заранее, пока вы едете домой.", "При уходе кондиционер выключается сам.", "Ночью включается тихий режим.", "Голосом или с телефона: «Сделай в спальне прохладнее».", "На разных этажах поддерживается разная температура.", "Специальный сценарий микроклимата: вы задаёте нужные параметры температуры, углекислого газа (CO2), качества воздуха (VOC) и влажности, а кондиционер, увлажнитель, вентиляция, тёплый пол или отопление включаются автоматически в зависимости от выбранного сценария."]}, {"icon": "♨️", "title": "Тёплый пол", "color": "#e8743b", "type": "auto", "items": ["Просто поддерживать комфортную температуру, когда в доме кто-то есть.", "Когда никого нет дома, температура пола снижается сама.", "Ванная прогревается заранее по расписанию.", "Дистанционно включить пол перед приездом на выходные.", "Изменить температуру пола вручную: с телефона или кнопкой на стене."]}, {"icon": "🔥", "title": "Отопление и котельная", "color": "#d9534f", "type": "auto", "items": ["Режим «Комфорт» дома и «Эко», когда вы уехали.", "Зимой при отъезде дом не промерзает, а вы получаете уведомление, если что-то не так.", "Перед возвращением дом прогревается до нужной температуры.", "Изменить температуру в доме с телефона или голосом."]}, {"icon": "🌬️", "title": "Вентиляция", "color": "#27ae9a", "type": "auto", "items": ["Вентиляция усиливается, когда вы готовите или в доме гости.", "Ночью она работает тихо.", "Перед вашим приходом дом проветривается.", "Влажный воздух после душа убирается сам.", "Вы включаете усиленный режим вручную: голосом, пультом или с телефона."]}, {"icon": "📹", "title": "Камеры (снаружи дома)", "color": "#3b5bdb", "type": "auto", "intro": "Сейчас камеры стоят снаружи, к ним подключено сетевое хранилище, но запись не включается по движению. Мы хотим понять, как должно работать.", "items": ["Запись начинается, когда есть движение у входа, во дворе или на периметре, а не идёт круглосуточно.", "На телефон приходит уведомление, когда человек подходит к калитке или двери.", "Уведомление приходит только когда никого нет дома или только ночью.", "Когда камера замечает движение ночью, во дворе включается свет.", "Нужный момент можно найти по времени или событию, а не листать запись целиком.", "Любую камеру можно открыть голосом, на планшете или телефоне."]}, {"icon": "🌙", "title": "Режимы дома", "color": "#5b4bc4", "type": "auto", "intro": "Для каждого режима выберите вариант.", "items": ["«Я ушёл»: свет выключен, шторы закрыты, климат в экономном режиме.", "«Я пришёл»: свет в прихожей, климат в рабочем режиме.", "«Ночь»: свет внизу выключен, шторы закрыты, ночной режим климата.", "«Спокойной ночи»: вы произносите фразу, весь свет в доме выключается, устанавливается комфортная температура для сна.", "«Гости»: свет, вентиляция и климат на полную.", "«Отпуск»: дом экономит и создаёт видимость присутствия.", "«Кино» и «Утро»."], "sub": {"title": "Режимы с датчиками присутствия", "items": ["В комнате никого нет заданное время (5, 10 или 15 минут): свет выключается.", "Когда вы встали ночью, в коридоре и ванной включается тусклая подсветка.", "Когда дома один человек, климат поддерживается только в нужных комнатах.", "Когда людей много, вентиляция и кондиционирование усиливаются сами.", "Дом понимает, что вы дома, даже если вы сидите без движения, например читаете или смотрите телевизор.", "Есть специальные режимы отслеживания положения человека и обнаружения падения. Они удобны для пожилых людей и маленьких детей."]}}, {"icon": "🎛️", "title": "Способы управления", "color": "#16a085", "type": "yesno", "intro": "Отметьте, чем вам удобно управлять домом.", "items": ["Голос (колонка, например с Алисой)", "Смартфон", "Планшет", "Настенные кнопки", "Пульты", "Панель на стене"]}, {"icon": "⚠️", "title": "Что не нравится в умном доме", "color": "#e67e22", "type": "worry", "intro": "Отметьте, что вас беспокоит, и напишите почему.", "items": ["Всё зависит от интернета и пропадает при плохой связи.", "Слишком много приложений, сложно управлять.", "Сбои: свет включается сам, система перезагружается.", "Приватность: камеры, голосовые колонки, хранение данных.", "Дорого, и техника быстро устаревает.", "Слишком много уведомлений и ложных срабатываний.", "Нельзя нормально включить свет вручную, когда автоматика не работает."]}, {"icon": "✍️", "title": "Ваши пожелания и приоритеты", "color": "#34495e", "type": "free", "intro": "Напишите своими словами, что для вас главное в умном доме, что можно сделать позже, что не надо делать ни в коем случае.", "items": []}],K="smart_home_survey_v1";
+const OPT={auto:[["1","Хочу полную автоматизацию","c1"],["2","Хочу управлять сам","c2"],["3","Не нужно","c3"]],
+yesno:[["y","Хочу","c1"],["n","Не нужно","c3"]],worry:[["w","Беспокоит","c4"],["n","Не беспокоит","c5"]]};
+let S=JSON.parse(localStorage.getItem(K)||"{}");S.a=S.a||{};S.o=S.o||{};S.w=S.w||{};
+const $=id=>document.getElementById(id);
+const save=()=>{localStorage.setItem(K,JSON.stringify(S));prog()};
+function items(b){let a=b.items.map((t,i)=>({id:"b"+B.indexOf(b)+"_"+i,t,type:b.type}));
+if(b.sub)a=a.concat(b.sub.items.map((t,i)=>({id:"b"+B.indexOf(b)+"s_"+i,t,type:b.type,sub:true})));return a}
+function total(){return B.reduce((n,b)=>n+(b.type=="free"?0:items(b).length),0)}
+function prog(){const t=total(),c=Object.keys(S.a).filter(k=>S.a[k]).length;$("pt").textContent="Отвечено: "+c+" из "+t;$("pb").style.width=(100*c/t)+"%"}
+function mkItem(it,n){const d=document.createElement("div");d.className="item"+(S.a[it.id]?" done":"");
+const q=document.createElement("p");q.className="q";q.textContent=it.t;d.appendChild(q);
+const o=document.createElement("div");o.className="opts";
+OPT[it.type].forEach(x=>{const b=document.createElement("button");b.type="button";b.className="b "+x[2]+(S.a[it.id]==x[0]?" on":"");
+b.textContent=x[1];
+b.onclick=()=>{S.a[it.id]=S.a[it.id]==x[0]?"":x[0];save();render()};o.appendChild(b)});
+d.appendChild(o);
+if(it.type=="worry"&&S.a[it.id]=="w"){const w=document.createElement("div");w.className="why";w.innerHTML='<textarea placeholder="Почему? Расскажите, что именно беспокоит"></textarea>';
+const ta=w.querySelector("textarea");ta.value=S.w[it.id]||"";ta.oninput=()=>{S.w[it.id]=ta.value;save()};d.appendChild(w)}
+return d}
+function render(){const y=window.scrollY;const app=$("app");app.innerHTML="";
+B.forEach((b,bi)=>{const c=document.createElement("div");c.className="card";
+c.innerHTML='<div class="bh"><div class="bi" style="background:'+b.color+'22">'+b.icon+'</div><h2>'+(bi+1)+'. '+b.title+'<small>'+(b.type=="free"?"свободный ответ":"")+'</small></h2></div>';
+if(b.intro){const p=document.createElement("div");p.className="bintro";p.textContent=b.intro;c.appendChild(p)}
+const its=items(b);const main=its.filter(x=>!x.sub),sub=its.filter(x=>x.sub);
+main.forEach(it=>c.appendChild(mkItem(it)));
+if(sub.length){const h=document.createElement("div");h.className="sub";h.textContent=b.sub.title;c.appendChild(h);sub.forEach(it=>c.appendChild(mkItem(it)))}
+const ow=document.createElement("div");ow.className="own";
+const lab=b.type=="free"?"Ваш ответ":(b.type=="worry"?"Своё":"Свой ответ / свои идеи");
+ow.innerHTML='<label>'+lab+'</label><textarea placeholder="Напишите здесь своими словами"></textarea>';
+const ta=ow.querySelector("textarea");ta.value=S.o["b"+bi]||"";ta.oninput=()=>{S.o["b"+bi]=ta.value;save()};
+if(b.type=="free"){ta.style.minHeight="130px";c.appendChild(ta.parentNode.firstChild.cloneNode(true)).remove()}
+c.appendChild(ow);app.appendChild(c)});
+prog();window.scrollTo(0,y)}
+function build(){let L={1:"Хочу полную автоматизацию",2:"Хочу управлять сам",3:"Не нужно",y:"Хочу",n:"Не нужно",w:"Беспокоит"};
+let o="ОПРОСНИК «УМНЫЙ ДОМ»\nДата заполнения: "+new Date().toLocaleString("ru-RU")+"\n\n";
+let skipped=0;
+B.forEach((b,bi)=>{o+="БЛОК "+(bi+1)+". "+b.title.toUpperCase()+"\n";
+if(b.type!="free"){const its=items(b);let sub=false;
+its.forEach((it,k)=>{if(it.sub&&!sub){o+="\n"+b.sub.title+":\n";sub=true}
+let a=S.a[it.id],lab;
+if(b.type=="worry"&&a=="n")lab="Не беспокоит";else lab=a?L[a]:null;
+if(!a)skipped++;
+o+="• "+it.t+"\n   Ответ: "+(lab||"не отмечено")+"\n";
+if(b.type=="worry"&&a=="w"&&S.w[it.id])o+="   Почему: "+S.w[it.id]+"\n"});}
+const own=(S.o["b"+bi]||"").trim();
+o+=(b.type=="free"?"Ответ: ":"Свой ответ: ")+(own||"—")+"\n\n"});
+o+="Не отмечено пунктов: "+skipped+"\n";return o}
+$("sv").onclick=()=>{const t=build();$("tx").textContent=t;
+const a=document.createElement("a");const d=new Date().toISOString().slice(0,10).replace(/-/g,"_");
+a.href=URL.createObjectURL(new Blob(["\ufeff"+t],{type:"text/plain;charset=utf-8"}));a.download="Опросник_умный_дом_"+d+".txt";document.body.appendChild(a);a.click();a.remove();
+$("md").classList.add("show")};
+$("cl").onclick=()=>$("md").classList.remove("show");
+$("cp").onclick=()=>{const t=$("tx").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{$("cp").textContent="Скопировано ✓"}).catch(()=>{const r=document.createRange();r.selectNodeContents($("tx"));const s=getSelection();s.removeAllRanges();s.addRange(r);$("cp").textContent="Текст выделен — скопируйте"})};
+$("clr").onclick=()=>{if(confirm("Очистить все ответы?")){S={a:{},o:{},w:{}};localStorage.removeItem(K);render()}};
+render();
+</script></body></html>
